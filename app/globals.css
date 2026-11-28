@@ -67,8 +67,8 @@ p { margin: 0; }
 .btn:hover { text-decoration: none; border-color: var(--blue); background: #f5f9fd; }
 /* Primary (filled blue) button. */
 .btn-primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-/* Keep primary button text readable when the button is also a navigation link. */
-.nav a.btn-primary, .nav a.btn-primary:hover { color: #fff; }
+/* Keep primary button text readable against the filled background, including links in the nav. */
+.btn.btn-primary, .btn.btn-primary:hover, .nav a.btn-primary, .nav a.btn-primary:hover { color: #fff !important; }
 /* Primary button hover. */
 .btn-primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
 /* Secondary (outline) button. */
