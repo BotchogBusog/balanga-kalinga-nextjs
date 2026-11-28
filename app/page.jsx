@@ -30,7 +30,7 @@ export default async function HomePage() {
             /* Logged out: invite them to register or sign in. */
             <>
               <Link href="/register" className="btn btn-primary">Create student account</Link>
-              <Link href="/login" className="btn btn-secondary">Student login</Link>
+              <Link href="/login" className="btn btn-secondary">Sign in</Link>
             </>
           )}
           </div>

@@ -110,7 +110,7 @@ export default async function AdminPage({ searchParams }) {
           </section>
         </aside>
       </div>
-      <p className="muted" style={{ marginTop: 12, fontSize: 12 }}>Admin area - separate login via /admin-login. Student login at /login.</p>
+      <p className="muted" style={{ marginTop: 12, fontSize: 12 }}>Students and staff use the shared sign-in page at /login.</p>
     </>
   );
 }
