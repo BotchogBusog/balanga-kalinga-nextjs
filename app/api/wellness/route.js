@@ -50,8 +50,6 @@ export async function POST(req) {
 
   // Pair each numeric answer with its question area.
   const values = answers.map((value, i) => ({ question: QUESTIONS[i].area, value }));
-  const total = answers.reduce((a, b) => a + b, 0);           // raw sum of scores
-  const max = QUESTIONS.length * 5;                           // highest possible sum (10 * 5)
   const analysis = await analyzeWellness(values);             // AI/baseline analysis
 
   // Save the assessment (answers and suggestions stored as JSON text).
@@ -60,12 +58,17 @@ export async function POST(req) {
     [user.id, JSON.stringify(values), analysis.riskLevel, analysis.summary, JSON.stringify(analysis.suggestions)]
   );
 
-  // Return everything the modal needs to render the result in place.
+  // Keep risk levels and scores in the database for admin reporting only.
+  // Students get calm, supportive feedback without a risk label or score.
+  const studentSummary = {
+    low: "Thank you for checking in. Keep noticing the routines and people that help you feel supported.",
+    moderate: "Thank you for checking in. Some parts of life may feel demanding right now. Small steps and support from someone you trust can help.",
+    high: "Thank you for checking in. You deserve support, and reaching out to a counselor or someone you trust is a good next step.",
+  }[analysis.riskLevel] || "Thank you for checking in. Take things one step at a time, and reach out to someone you trust whenever you need support.";
+
+  // Return only the student-facing feedback. Do not expose the admin risk category or score.
   return NextResponse.json({
-    overall: analysis.riskLevel,      // low | moderate | high
-    total,                            // this check's score
-    max,                              // the maximum possible score
-    summary: analysis.summary,        // supportive summary text
+    summary: studentSummary,
     weak: analysis.weakAreas,         // areas that may need support
     suggested: analysis.suggestions,  // suggested next steps
   });

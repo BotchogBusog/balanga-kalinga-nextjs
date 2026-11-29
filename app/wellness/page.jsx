@@ -3,19 +3,6 @@ import { query } from "../../lib/db";              // database helper
 import { requireStudent } from "../../lib/auth";   // students only
 import WellnessModal from "../../components/WellnessModal"; // the 10-question check-in dialog
 
-// badgeClass — badge colour for a result level (supports legacy labels too).
-function badgeClass(level) {
-  if (level === "low" || level === "Doing Well") return "badge-green";
-  if (level === "moderate" || level === "Balanced") return "badge-yellow";
-  if (level === "Needs Attention") return "badge-orange";
-  return "badge-red";   // high or unknown -> red
-}
-
-// riskLabel — friendly wording for a result level.
-function riskLabel(level) {
-  return level === "low" ? "Low risk" : level === "moderate" ? "Moderate risk" : "High risk";
-}
-
 // Server component: the check-in modal, the history table, and support links.
 export default async function WellnessPage({ searchParams }) {
   const user = await requireStudent();   // logged-in student
@@ -61,17 +48,12 @@ export default async function WellnessPage({ searchParams }) {
           {/* History table, or an empty state when there is none. */}
           {history.length ? (
             <table><tbody>
-              <tr><th>Date</th><th>Result</th><th>Score</th></tr>
+              <tr><th>Date</th><th>Check-in</th></tr>
               {history.map((r) => {
-                let score = 0;              // sum of this row's stored answers
-                const maxScore = 50;        // maximum possible score (10 questions * 5)
-                // Recompute the score from the stored JSON answers.
-                try { const values = JSON.parse(r.answers) || []; score = values.reduce((a, x) => a + (x.value || 0), 0); } catch {}
                 return (
                   <tr key={r.id}>
                     <td>{new Date(r.created_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</td>
-                    <td><span className={`badge ${badgeClass(r.overall_level)}`}>{riskLabel(r.overall_level)}</span></td>
-                    <td>{score}/{maxScore}</td>
+                    <td><span className="badge badge-blue">Completed</span></td>
                   </tr>
                 );
               })}

@@ -3,25 +3,6 @@ import { query } from "../../lib/db";              // database helper
 import { requireStudent } from "../../lib/auth";   // only students may view this page
 import WellnessModal from "../../components/WellnessModal"; // opens the wellness check in a dialog
 
-// badgeClass — pick a badge colour for a wellness risk level.
-function badgeClass(level) {
-  if (level === "low") return "badge-green";        // low risk -> green
-  if (level === "moderate") return "badge-yellow";  // moderate -> yellow
-  if (level === "high") return "badge-red";         // high -> red
-  if (level === "Doing Well") return "badge-green"; // legacy label -> green
-  if (level === "Balanced") return "badge-yellow";  // legacy label -> yellow
-  if (level === "Needs Attention") return "badge-orange"; // legacy label -> orange
-  return "badge-red";                                // anything else -> red (fail safe)
-}
-
-// levelLabel — turn a stored level value into human-readable text.
-function levelLabel(level) {
-  if (level === "low") return "Low risk";
-  if (level === "moderate") return "Moderate risk";
-  if (level === "high") return "High risk";
-  return level;                                     // already human-readable -> return as-is
-}
-
 // appointmentBadge — pick a badge colour for an appointment status.
 function appointmentBadge(status) {
   if (status === "approved") return "badge-green";   // approved -> green
@@ -60,13 +41,11 @@ export default async function DashboardPage() {
         </section>
         <section className="card">
           <div className="eyebrow">Latest status</div>
-          {/* If there is a previous check, show its badge, summary and date. */}
+          {/* Show that a check-in was completed without showing its admin-only category. */}
           {latest ? <>
-            <div style={{ marginTop: 7 }}><span className={`badge ${badgeClass(latest.overall_level)}`}>{levelLabel(latest.overall_level)}</span></div>
-            <p className="muted" style={{ marginTop: 8 }}>{latest.summary}</p>
+            <div style={{ marginTop: 7 }}><span className="badge badge-blue">Check-in completed</span></div>
+            <p className="muted" style={{ marginTop: 8 }}>Thanks for checking in. You can review supportive ideas or connect with someone whenever you need to.</p>
             <p className="muted" style={{ marginTop: 8 }}>Assessed {new Date(latest.created_at).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" })}</p>
-            {/* Extra nudge to book counseling when the last result was high risk. */}
-            {latest.overall_level === "high" && <div className="notice notice-error" style={{ marginTop: 10, marginBottom: 0 }}>Please contact a counselor soon. <a href="/counseling">View counseling support</a>.</div>}
           </> : <><p className="muted" style={{ marginTop: 7 }}>You have not completed a wellness check yet.</p><WellnessModal label="Start check-in" className="btn btn-secondary btn-small" style={{ marginTop: 10 }} /></>}
         </section>
       </div>
