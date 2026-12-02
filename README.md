@@ -37,4 +37,4 @@ npm install
 npm run dev   # http://localhost:3000
 ```
 
-Demo logins (same as PHP): student `alex@balanga.edu.ph / student123`, admin `admin@kalinga.edu.ph / admin123`.
+Do not publish demo credentials. Create temporary test accounts in a private environment and change or disable them before deployment.

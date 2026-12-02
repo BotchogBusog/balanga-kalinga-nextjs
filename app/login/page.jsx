@@ -43,7 +43,6 @@ export default async function LoginPage({ searchParams }) {
         </form>
         <p className="muted" style={{ marginTop: 14, textAlign: "center" }}>No account? <a href="/register">Create one</a></p>
         <p className="muted" style={{ marginTop: 8, textAlign: "center", fontSize: 13 }}>Students, counselors, and administrators all sign in here.</p>
-        <div className="notice notice-info" style={{ marginTop: 14, fontSize: 13 }}>Demo student: alex@balanga.edu.ph / student123</div>
       </div>
     </div>
   );

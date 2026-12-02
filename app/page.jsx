@@ -51,10 +51,8 @@ export default async function HomePage() {
         {/* "How it helps" — a bullet list of benefits. */}
         <div className="card"><h3>How it helps</h3><ul style={{ marginLeft: 18, color: "#475467", fontSize: 14, lineHeight: 1.8 }}><li>Wellness trends you can see over time</li><li>Private AI chat with safety guidance</li><li>Counseling appointments you can book and track</li></ul></div>
         {/* "Safe and private" — explains data privacy and the crisis safeguard. */}
-        <div className="card home-safety-card"><div className="eyebrow">Your well-being comes first</div><h3 style={{ marginTop: 6 }}>Safe and private</h3><p className="muted">Your AI chats are private to you. Counselors only see appointments you request. Admins see only anonymous trends. If you use words that suggest immediate danger, Kalinga AI will gently guide you to human help.</p><p className="muted" style={{ marginTop: 10 }}><strong>Not a medical service.</strong> This platform supports wellness and does not diagnose or prescribe.</p><p className="home-crisis"><strong>Need urgent help?</strong> Call the NCMH Crisis Hotline at <a href="tel:1553">1553</a> or emergency services at <a href="tel:911">911</a>.</p></div>
+        <div className="card home-safety-card"><div className="eyebrow">Your well-being comes first</div><h3 style={{ marginTop: 6 }}>Safe and private</h3><p className="muted">Your wellness answers are saved with your account and stay in your history until you clear it. Admin reports show totals by category, not your individual answers. Counselors see appointment requests assigned to them, and your AI chats are private to your account.</p><p className="muted" style={{ marginTop: 10 }}><strong>Not a medical service.</strong> This platform supports wellness and does not diagnose or prescribe.</p><p className="home-crisis"><strong>Need urgent help?</strong> Call the NCMH Crisis Hotline at <a href="tel:1553">1553</a> or emergency services at <a href="tel:911">911</a>.</p></div>
       </div>
-      {/* Demo-account card so reviewers/testers can sign in quickly. */}
-
     </>
   );
 }
