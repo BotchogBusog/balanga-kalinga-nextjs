@@ -35,7 +35,7 @@ export default async function HomePage() {
           )}
           </div>
         </div>
-        <div className="home-hero-note"><span className="home-hero-mark" aria-hidden="true">♥</span><strong>You don’t have to figure it out alone.</strong><span>Start with whichever kind of support feels right for you.</span></div>
+        <div className="home-hero-note"><span className="home-hero-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 4c-8 0-13 3.8-13 9.2 0 3.2 2.4 5.3 5.4 5.3C17.8 18.5 20 12 20 4Z" /><path d="M4 21c2.4-4.3 5.6-7.2 10.2-9.6" /></svg></span><strong>You don’t have to figure it out alone.</strong><span>Start with whichever kind of support feels right for you.</span></div>
       </section>
       {/* Three service cards: wellness check, Kalinga AI, and the counseling office. */}
       <div className="grid grid-3 home-services" style={{ marginTop: 24 }}>

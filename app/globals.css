@@ -1,11 +1,11 @@
 /* Main colors used across the website */
 :root {
-  --dark-blue: #173653; --blue: #176b87; --light-blue: #eaf5f7; --text: #263746; --gray: #647586; --border: #d9e4e9;
+  --dark-blue: #173653; --blue: #286477; --light-blue: #eaf2f1; --text: #263746; --gray: #647586; --border: #dfe4df;
 }
 /* Basic page styles */
 * { box-sizing: border-box; }
 body {
-  margin: 0; background-color: #f5f8fa; color: var(--text); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.6;
+  margin: 0; background-color: #f6f7f3; color: var(--text); font-family: "Plus Jakarta Sans", Arial, sans-serif; font-size: 14px; line-height: 1.65;
 }
 input, select, textarea, button { font: inherit; }
 p { margin: 0; }
@@ -18,9 +18,9 @@ h3 { margin: 0 0 6px; font-size: 16px; }
 a { color: var(--blue); text-decoration: none; }
 a:hover { text-decoration: underline; }
 /* Keyboard focus is shown so links and buttons are easy to find */
-a:focus, button:focus, input:focus, select:focus, textarea:focus { outline: 2px solid #70b5c7; outline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #8bb9ae; outline-offset: 3px; }
 /* Top navigation bar */
-.site-header { border-bottom: 1px solid var(--border); background-color: #ffffff; }
+.site-header { border-bottom: 1px solid var(--border); background-color: #ffffff; box-shadow: 0 2px 8px rgb(36 55 61 / 4%); }
 .header-inner {
   display: flex; max-width: 1160px; min-height: 72px; align-items: center; justify-content: space-between; gap: 24px;
   margin: 0 auto; padding: 12px 28px;
@@ -57,7 +57,7 @@ a:focus, button:focus, input:focus, select:focus, textarea:focus { outline: 2px 
 }
 .home-hero {
   display: grid; grid-template-columns: 1.6fr 1fr; align-items: center; gap: 28px; padding: 40px; border: 1px solid #cfe1e7;
-  border-radius: 16px; background-color: #eef7f8;
+  border-radius: 16px; background: linear-gradient(120deg, #fbfaf6, #eaf3f0);
 }
 .home-hero-copy { max-width: 670px; }
 .home-hero h1 {
@@ -67,25 +67,28 @@ a:focus, button:focus, input:focus, select:focus, textarea:focus { outline: 2px 
   max-width: 610px; margin-top: 16px; color: #506678; font-size: 16px;
 }
 .home-hero-note {
-  display: grid; gap: 10px; padding: 24px; border: 1px solid #d8e8eb; border-radius: 12px; background-color: #ffffff;
-  color: var(--dark-blue);
+  display: grid; gap: 10px; padding: 24px; border: 1px solid #dce5df; border-radius: 14px; background-color: #ffffff;
+  color: var(--dark-blue); box-shadow: 0 8px 22px rgb(35 62 62 / 7%);
 }
 .home-hero-note strong { font-size: 15px; }
 .home-hero-note span:last-child { color: var(--gray); font-size: 13px; }
 .home-hero-mark {
-  display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background-color: var(--light-blue);
-  color: var(--blue); font-size: 18px;
+  display: grid; width: 44px; height: 44px; place-items: center; border-radius: 14px; background-color: #e5efea;
+  color: var(--blue);
 }
+.home-hero-mark svg { width: 23px; height: 23px; }
 .home-services .card { margin-bottom: 0; }
 .home-service-card {
   display: flex; min-height: 215px; flex-direction: column; align-items: flex-start;
 }
-.home-service-card:hover { border-color: #a8cbd4; }
+.home-service-card:hover { transform: translateY(-3px); border-color: #a8c4b9; box-shadow: 0 10px 24px rgb(35 62 62 / 9%); }
+.home-service-card:nth-child(2) { background-color: #f4f8f5; }
+.home-service-card:nth-child(3) { background-color: #faf7f0; }
 .home-service-card > p { flex: 1; }
 .home-service-card .btn span { margin-left: 6px; }
 .home-safety-card { background-color: #fbfdfd; }
 .home-crisis {
-  margin-top: 14px; padding: 12px 14px; border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; background-color: var(--light-blue); color: #344b62;
+  margin-top: 14px; padding: 12px 14px; border-left: 4px solid var(--blue); border-radius: 0 8px 8px 0; background-color: #edf3ef; color: #344b62;
   font-size: 13px;
 }
 .home-crisis a { font-weight: bold; text-decoration: underline; }
@@ -109,18 +112,20 @@ a:focus, button:focus, input:focus, select:focus, textarea:focus { outline: 2px 
 .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* Buttons */
 .btn {
-  display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 10px 16px; border: 1px solid #bfd0d8;
-  border-radius: 8px; background-color: #ffffff; color: var(--blue); cursor: pointer; font-size: 13px; font-weight: bold;
-  text-align: center;
+  display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 11px 18px; border: 1px solid #bfd0d8;
+  border-radius: 10px; background-color: #ffffff; color: var(--blue); cursor: pointer; font-size: 13px; font-weight: bold;
+  text-align: center; transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease;
 }
 .btn:hover {
-  border-color: var(--blue); background-color: #f2f8fa; text-decoration: none;
+  transform: translateY(-1px); border-color: var(--blue); background-color: #f2f7f4; box-shadow: 0 4px 10px rgb(35 62 62 / 10%); text-decoration: none;
 }
+.btn:active { transform: translateY(0); box-shadow: none; }
+.btn:disabled { transform: none; box-shadow: none; cursor: not-allowed; opacity: .65; }
 .btn-primary {
   border-color: var(--blue); background-color: var(--blue); color: #ffffff;
 }
 .btn.btn-primary, .btn.btn-primary:hover, .nav a.btn-primary, .nav a.btn-primary:hover { color: #ffffff; }
-.btn-primary:hover { border-color: #11566d; background-color: #11566d; }
+.btn-primary:hover { border-color: #1c5364; background-color: #1c5364; }
 .btn-secondary { background-color: #ffffff; color: var(--blue); }
 .btn-small {
   min-height: 34px; padding: 7px 11px; font-size: 12px;
@@ -137,7 +142,7 @@ a:focus, button:focus, input:focus, select:focus, textarea:focus { outline: 2px 
   border-color: #f2b8b3; background-color: #fff1f0; color: #a32118;
 }
 .notice-info {
-  border-color: #c8dced; background-color: var(--light-blue); color: #244c75;
+  border-color: #c8d8d3; background-color: #edf3ef; color: #244c55;
 }
 /* Form fields */
 .form-group { margin-bottom: 15px; }
