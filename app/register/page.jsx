@@ -56,7 +56,7 @@ export default async function RegisterPage({ searchParams }) {
             <div className="form-group"><label>Last Name</label><input type="text" name="last_name" required maxLength={60} pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ .'-]*" title="Letters, spaces, apostrophes, and hyphens only" placeholder="Rivera" /></div>
             <div className="form-group"><label>First Name</label><input type="text" name="first_name" required maxLength={60} pattern="[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ .'-]*" title="Letters, spaces, apostrophes, and hyphens only" placeholder="Alex" /></div>
           </div>
-          <div className="form-group" style={{ maxWidth: 180 }}><label>Middle Initial <span className="muted">(optional)</span></label><input type="text" name="middle_initial" maxLength={1} pattern="[A-Za-zÀ-ÖØ-öø-ÿ]" title="One letter only" placeholder="M" style={{ textTransform: "uppercase" }} /></div>
+          <div className="form-group" style={{ maxWidth: 180, marginLeft: "auto", marginRight: "auto" }}><label>Middle Initial <span className="muted">(optional)</span></label><input type="text" name="middle_initial" maxLength={1} pattern="[A-Za-zÀ-ÖØ-öø-ÿ]" title="One letter only" placeholder="M" style={{ textTransform: "uppercase" }} /></div>
           <div className="form-row">
             <div className="form-group"><label>Email</label><input type="email" name="email" required maxLength={190} autoComplete="email" placeholder="you@school.edu.ph" /></div>
             <div className="form-group"><label>Student ID (optional)</label><input type="text" name="student_id" inputMode="numeric" pattern="[0-9]+(-[0-9]+)*" title="Numbers and hyphens only" maxLength={40} placeholder="2025-10422" /></div>
