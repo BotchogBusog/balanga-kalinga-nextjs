@@ -2,6 +2,7 @@
 import { query } from "../../lib/db";              // database helper
 import { requireStudent } from "../../lib/auth";   // only students may view this page
 import WellnessModal from "../../components/WellnessModal"; // opens the wellness check in a dialog
+import PrivacyPolicyModal from "../../components/PrivacyPolicyModal";
 
 // appointmentBadge — pick a badge colour for an appointment status.
 function appointmentBadge(status) {
@@ -25,6 +26,7 @@ export default async function DashboardPage() {
 
   return (
     <>
+      <PrivacyPolicyModal />
       {/* Page heading with a personalised greeting. */}
       <div className="page-heading">
         <div className="eyebrow">Student wellness portal</div>
