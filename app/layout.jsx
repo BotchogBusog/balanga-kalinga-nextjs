@@ -22,6 +22,7 @@ export default async function RootLayout({ children }) {
         <footer className="footer">
           <div>Balanga Kalinga · Student Development and Wellness Services</div>
           <div style={{ marginTop: 6 }}>Crisis: NCMH 1553 | Hopeline 0917-558-4673 | Emergency 911</div>
+          <div style={{ marginTop: 6 }}><a href="/privacy">Privacy policy</a></div>
         </footer>
       </body>
     </html>
