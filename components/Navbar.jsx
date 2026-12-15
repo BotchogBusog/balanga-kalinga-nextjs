@@ -11,12 +11,12 @@ export default function Navbar({ user }) {
 
   // Admin uses its own dark top bar rendered on /admin page; keep a slim header here.
   return (
-    <header className="site-header">
-      <div className="header-inner">
+    <header className="site-header navbar">
+      <div className="header-inner container-fluid">
         <Link href={user ? (isAdmin ? "/admin" : isCounselor ? "/counselor" : "/dashboard") : "/"} style={{ textDecoration: "none" }}>
           <div className="brand">Balanga Kalinga <small>Kalinga tayo, care together</small></div>
         </Link>
-        <nav className="nav">
+        <nav className="nav navbar-nav flex-row">
           {user ? (
             isAdmin ? (
                 <>
