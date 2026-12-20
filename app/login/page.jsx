@@ -42,7 +42,6 @@ export default async function LoginPage({ searchParams }) {
           <button type="submit" className="btn btn-primary" style={{ width: "100%" }}>Login</button>
         </form>
         <p className="muted" style={{ marginTop: 14, textAlign: "center" }}>No account? <a href="/register">Create one</a></p>
-        <p className="muted" style={{ marginTop: 8, textAlign: "center", fontSize: 13 }}>Students, counselors, and administrators all sign in here.</p>
       </div>
     </div>
   );
