@@ -137,7 +137,7 @@ export default function WellnessModal({ label = "Take Wellness Check", className
                   {/* One card of radio buttons per question. */}
                   {QUESTIONS.map((q, i) => (
                     <div key={i} className={`modal-question${answers[i] ? " modal-question-answered" : ""}`}>
-                      <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 8 }}>{i + 1}. {q.text}</div>
+                      <div className="modal-question-prompt">{i + 1}. {q.text}</div>
                       <div className="option-group">
                         {/* One radio group per question; checked mirrors the saved answer. */}
                         {OPTIONS.map((opt) => (
